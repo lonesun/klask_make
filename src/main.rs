@@ -8,6 +8,8 @@ static APP_NAME : &str = "Placeholder App Name";
 static APP_ABOUT: &str = "Describe your program's purpose here.";
 // ---------------------------------------------------------------
 
+/// Findables
+static FOUND_STR: &str = "##";
 
 #[derive(Debug, Parser)]
 #[clap(name = APP_NAME, about = APP_ABOUT)]
@@ -56,6 +58,9 @@ fn main()
     // every event cares about every argument.
     // --------------------------------------------------------------------------------
         {
+            let file_path = &args.file.to_string_lossy();
+            let filename = file_path.split("/").last().unwrap();
+
             println!("Selected file: {}", args.file.display());
 
             if let Ok(content) = std::fs::read_to_string(&args.file)
@@ -63,7 +68,7 @@ fn main()
             // as its parameter, the result will be Ok if reading succeeds, and it will
             // be assigned to `content`. that's why we can use it below without needing
             // a `let content = blah blah blah` beforehand.
-            { println!("File content length: {}", content.len()); }
+            { println!("File content length: {}\nNo. of {FOUND_STR} str in {filename}: {}", content.len(), content.split(FOUND_STR).count() - 1); }
 
             if let Some(dir) = &args.directory 
             { println!("Selected directory: {}", dir.display()); }
