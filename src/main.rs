@@ -65,8 +65,8 @@ fn main()
             let root_dir = file_path.components().find_map(|component| match component { Component::Normal(name) => Some(name.to_string_lossy()), _ => None}).unwrap_or_default();
             let file_dir = file_path.parent().and_then(|parent| parent.file_name());
 
-            #[allow(unused_variables)] // but now it's not droppable? a `Some()` cannot accept `null` as an assignment, right? `dir` is not purposed anywhere, it's just used to check if the directory exists... which... feels inelegant.
-            if let Some(dir) = &args.directory 
+            // use `is_some()` to check if a `Some()` returns true instead, since the value itself is not needed, just the fact of its existence or not
+            if args.directory.is_some()
             { println!("Root: {:?}\nDirectory: {:?}\n", root_dir, file_dir);}
             
             println!("Selected file: {}", filename);
