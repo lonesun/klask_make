@@ -45,6 +45,7 @@ enum Mode { OptionA, OptionB }
 
 fn main()
 { // ----------------------------
+    diagnostic_tool::initialize_winit_backend();
     klask::run_derived::<Args, _>       // <- <C, F>(settings: Settings, f: F) where C: IntoApp + FromArgMatches, F: FnOnce(C)
     (Settings::default(),                                   // todo: enable custom fonts: pub custom_font: Option<&'static [u8]>
     // --------------------------
