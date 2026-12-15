@@ -62,8 +62,8 @@ fn main()
         {
             let file_path = &args.file;
             let filename = file_path.file_name().unwrap_or_default().to_string_lossy();
-            let root_dir = file_path.components().find_map(|component| match component { Component::Normal(name) => Some(name.to_string_lossy()), _ => None}).unwrap_or_default(); let file_dir = file_path.parent().and_then(|parent| parent.file_name());
-
+            let root_dir = file_path.components().find_map(|component| match component { Component::Normal(name) => Some(name.to_string_lossy()), _ => None}).unwrap_or_default();
+            let file_dir = file_path.parent().and_then(|parent| parent.file_name());
 
             if let Some(dir) = &args.directory 
             { println!("Root: {:?}\nDirectory: {:?}\n", root_dir, file_dir);}
