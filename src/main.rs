@@ -46,8 +46,24 @@ fn main()
     // --------------------------
         |args|
     // --------------------------
+    // Explanation:
+    // --------------------------------------------------------------------------------
+    // Run the app loop here. It's a cascade, so whatever is passed in as an argument will
+    // flow through the loop and surface whatever Ok or Some values occur. For example, if
+    // a `file` is selected when you click "Run", then every `args.file.*` event will trigger.
+    // If you have a file AND a directory selected when you click "Run", then both events will
+    // trigger. The key insight is that each argument touches every part of the loop, but not
+    // every event cares about every argument.
+    // --------------------------------------------------------------------------------
         {
             println!("Selected file: {}", args.file.display());
+
+            if let Ok(content) = std::fs::read_to_string(&args.file)
+            // note: since the event here is a `read_to_string` accepting `args.file`
+            // as its parameter, the result will be Ok if reading succeeds, and it will
+            // be assigned to `content`. that's why we can use it below without needing
+            // a `let content = blah blah blah` beforehand.
+            { println!("File content length: {}", content.len()); }
 
             if let Some(dir) = &args.directory 
             { println!("Selected directory: {}", dir.display()); }
