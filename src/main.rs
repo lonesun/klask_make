@@ -61,17 +61,17 @@ fn main()
             let file_path = &args.file.to_string_lossy();
             let filename = file_path.split("/").last().unwrap();
 
-            println!("Selected file: {}", filename);
 
+            if let Some(dir) = &args.directory 
+            { println!("Selected directory: {}", dir.display()); }
+            
+            println!("Selected file: {}", filename);
             if let Ok(content) = std::fs::read_to_string(&args.file)
             // note: since the event here is a `read_to_string` accepting `args.file`
             // as its parameter, the result will be Ok if reading succeeds, and it will
             // be assigned to `content`. that's why we can use it below without needing
             // a `let content = blah blah blah` beforehand.
             { println!("File content length: {}\nNo. of strings matching pattern `{FOUND_STR}` in `{filename}`: {}", content.len(), content.split(FOUND_STR).count() - 1); }
-
-            if let Some(dir) = &args.directory 
-            { println!("Selected directory: {}", dir.display()); }
         
             println!("Selected mode: {:?}", args.mode);
         
