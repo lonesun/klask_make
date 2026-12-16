@@ -27,7 +27,7 @@ static FOUND_STR: &str = "##";
     #[clap(short, long, value_hint = ValueHint::FilePath)] file: PathBuf,
     #[clap(short, long, value_hint = ValueHint::DirPath)] directory: Option<PathBuf>,
     #[clap(short, long, value_enum, default_value_t = Mode::OptionA)] mode: Mode,
-    #[clap(short, long)] verbose: bool,
+    #[clap(short, long, value_hint = ValueHint::Other)] search: String /* #[clap(short, long)] verbose: bool, */
 } // ----------------------------------------------------------------------------------
   // IMPORTANT: If you get stuck when it comes to altering the GUI labels, bear in mind
   // that the labels come from the struct field names and NOT the `println!()` macros
@@ -61,13 +61,16 @@ fn main()
     // every event cares about every argument.
     // --------------------------------------------------------------------------------
         {
+            // main data container
             let file_path = &args.file;
+
+            // its sub-parts/-components
             let filename = file_path.file_name().unwrap_or_default().to_string_lossy();
             let root_dir = file_path.components().find_map(|component| match component { Component::Normal(name) => Some(name.to_string_lossy()), _ => None}).unwrap_or_default();
             let file_dir = file_path.parent().and_then(|parent| parent.file_name());
 
-            // use `is_some()` to check if a `Some()` returns true instead, since the value itself is not needed, just the fact of its existence or not
-            if args.directory.is_some()
+            let sought_str = &args.search;
+            if args.directory.is_some() // only print if directory argument is set
             { println!("Root: {:?}\nDirectory: {:?}\n", root_dir, file_dir);}
             
             println!("Selected file: {}", filename);
@@ -76,12 +79,12 @@ fn main()
             // as its parameter, the result will be Ok if reading succeeds, and it will
             // be assigned to `content`. that's why we can use it below without needing
             // a `let content = blah blah blah` beforehand.
-            { println!("File content length: {}\nNo. of strings matching pattern `{FOUND_STR}` in `{filename}`: {}", content.len(), content.split(FOUND_STR).count() - 1); }
+            { println!("File content length: {}\nNo. of strings matching pattern `{sought_str}` in `{filename}`: {}", content.len(), content.split(sought_str).count() - 1); }
         
             println!("Selected mode: {:?}", args.mode);
         
-            if args.verbose
-            { println!("Verbose logging enabled."); }
+            // if args.verbose
+            // { println!("Verbose logging enabled."); }
         }
     );
 }
