@@ -9,7 +9,7 @@ static APP_ABOUT: &str = "Describe your program's purpose here.";
 // ---------------------------------------------------------------
 
 /// Findables
-static FOUND_STR: &str = "##";
+// static FOUND_STR: &str = "##";
 
 #[derive(Debug, Parser)]
 #[clap(name = APP_NAME, about = APP_ABOUT)]
