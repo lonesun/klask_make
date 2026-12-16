@@ -2,8 +2,6 @@ use clap::{Parser, ValueEnum, ValueHint};
 use klask::Settings;
 
 use std::path::PathBuf;
-use std::path::{Component, /* Path */};
-
 
 /// Placeholder app name and description. ------------------------
 static APP_NAME : &str = "Placeholder App Name";
@@ -61,13 +59,13 @@ fn main()
     // every event cares about every argument.
     // --------------------------------------------------------------------------------
         {
-            // main data container
-            let file_path = &args.file;
+            // main data container (an owned, mutable path (akin to a String))
+            let file_path = &args.file; // e.g. /home/user/Documents/testfile.txt
 
             // its sub-parts/-components
-            let filename = file_path.file_name().unwrap_or_default().to_string_lossy();
-            let root_dir = file_path.components().find_map(|component| match component { Component::Normal(name) => Some(name.to_string_lossy()), _ => None}).unwrap_or_default();
-            let file_dir = file_path.parent().and_then(|parent| parent.file_name());
+            let filename = diagnostic_tool::derive_filename(file_path);
+            let root_dir = diagnostic_tool::derive_dir_root(file_path);
+            let file_dir = diagnostic_tool::derive_file_dir(file_path);
 
             let sought_str = &args.search;
             if args.directory.is_some() // only print if directory argument is set
