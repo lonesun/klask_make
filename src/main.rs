@@ -8,8 +8,8 @@ static APP_NAME : &str = "Placeholder App Name";
 static APP_ABOUT: &str = "Describe your program's purpose here.";
 // ---------------------------------------------------------------
 
-/// Findables
-// static FOUND_STR: &str = "##";
+// Custom Font
+static FONT: &[u8] = include_bytes!("../maple-mono/desktop/MapleMono[wght].ttf");
 
 #[derive(Debug, Parser)]
 #[clap(name = APP_NAME, about = APP_ABOUT)]
@@ -44,8 +44,8 @@ enum Mode { OptionA, OptionB }
 fn main()
 { // ----------------------------
     diagnostic_tool::initialize_winit_backend();
-    klask::run_derived::<Args, _>       // <- <C, F>(settings: Settings, f: F) where C: IntoApp + FromArgMatches, F: FnOnce(C)
-    (Settings::default(),                                   // todo: enable custom fonts: pub custom_font: Option<&'static [u8]>
+    klask::run_derived::<Args, _>
+    (Settings { custom_font: Some(FONT), ..Default::default() },
     // --------------------------
         |args|
     // --------------------------
