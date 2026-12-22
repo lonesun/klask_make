@@ -22,7 +22,7 @@ rg -n "^pub (struct|enum|trait|fn|type)\b" {registry_path}/src
 
 Or use the inspector in the UI:
 
-
+![Demo](demo.png)
 
 It's still pretty basic, but it helps to get a quick overview of the public API of any crate that's in your local registry.
 
