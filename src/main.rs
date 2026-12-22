@@ -14,11 +14,11 @@ static APP_ABOUT: &str = "Inspect local files and code libraries.";
 // ------------------------------------------------------------------------------------
                                 struct Args
 { // ----------------------------------------------------------------------------------
-    #[clap(short, long, value_hint = ValueHint::FilePath)] file: PathBuf,
+    #[clap(short, long, value_hint = ValueHint::FilePath)] file: Option<PathBuf>,
     #[clap(short, long, value_hint = ValueHint::DirPath)] directory: Option<PathBuf>,
-    #[clap(short, long, value_hint = ValueHint::Other)] library: String,
+    #[clap(short, long, value_hint = ValueHint::Other)] library: Option<String>,
     #[clap(short, long, value_enum, default_value_t = Mode::OptionA)] mode: Mode,
-    #[clap(short, long, value_hint = ValueHint::Other)] search: String,
+    #[clap(short, long, value_hint = ValueHint::Other)] search: Option<String>,
 } // ----------------------------------------------------------------------------------
 
 #[derive(Debug, Clone, ValueEnum)]
@@ -32,23 +32,15 @@ fn main()
     // ---------------------------------------------------------------------------------
         |args|
         {
-            // main data container (an owned, mutable path (akin to a String))
-            let file_path = &args.file; // e.g. /home/user/Documents/testfile.txt
-            let library = &args.library; Inspector::new(library).inspect_lib();
+            //
+            // let file_path -> deprecated assignment step...
+            /* let library = args.library.as_deref() */ { Inspector::new(library).inspect_lib(); }
 
-            // its sub-parts/-components
-            let filename = diagnostic_tool::derive_filename(file_path);
-            let root_dir = diagnostic_tool::derive_dir_root(file_path);
-            let file_dir = diagnostic_tool::derive_file_dir(file_path);
+            if let Some(file_path) = &args.file // (...since `if let Some(file_path)` assigns it dynamically)
+            {   let filename = diagnostic_tool::derive_filename(file_path); let root_dir = diagnostic_tool::derive_dir_root(file_path); let file_dir = diagnostic_tool::derive_file_dir(file_path);
+                if args.directory.is_some() /* only print if directory argument is set */ { println!("Root: {:?}\nDirectory: {:?}\n", root_dir, file_dir); }
+                println!("Selected file: {}", filename); if let (Ok(content), Some(sought_str)) = (std::fs::read_to_string(file_path), args.search.as_deref()) { println!("File content length: {}\nNo. of strings matching pattern `{sought_str}` in `{filename}`: {}", content.len(), content.split(sought_str).count() - 1); } }
 
-            let sought_str = &args.search;
-            if args.directory.is_some() // only print if directory argument is set
-            { println!("Root: {:?}\nDirectory: {:?}\n", root_dir, file_dir);}
-            
-            println!("Selected file: {}", filename);
-            if let Ok(content) = std::fs::read_to_string(&args.file)
-            { println!("File content length: {}\nNo. of strings matching pattern `{sought_str}` in `{filename}`: {}", content.len(), content.split(sought_str).count() - 1); }
-        
             println!("Selected mode: {:?}", args.mode);
         }
     );
