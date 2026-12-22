@@ -3,7 +3,7 @@ use klask::Settings;
 
 use std::path::PathBuf;
 
-/// Placeholder app name and description. ------------------------
+// Placeholder app name and description. -------------------------
 static APP_NAME : &str = "Placeholder App Name";
 static APP_ABOUT: &str = "Describe your program's purpose here.";
 // ---------------------------------------------------------------
