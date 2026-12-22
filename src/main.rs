@@ -19,7 +19,7 @@ static FONT: &[u8] = include_bytes!("../maple-mono/desktop/MapleMono[wght].ttf")
     #[clap(short, long, value_hint = ValueHint::FilePath)] file: PathBuf,
     #[clap(short, long, value_hint = ValueHint::DirPath)] directory: Option<PathBuf>,
     #[clap(short, long, value_enum, default_value_t = Mode::OptionA)] mode: Mode,
-    #[clap(short, long, value_hint = ValueHint::Other)] search: String /* #[clap(short, long)] verbose: bool, */
+    #[clap(short, long, value_hint = ValueHint::Other)] search: String,
 } // ----------------------------------------------------------------------------------
 
 #[derive(Debug, Clone, ValueEnum)]
