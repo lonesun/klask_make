@@ -13,15 +13,16 @@ pub struct Inspector { lib: String }
 
         pub fn check_env(env: &str)
         { // -------------------------------------------------------------------
+            let actual_path = std::env::var_os(env);
             if let Some(val) = std::env::var_os(env)
             { println!("`{}` is set to `{:?}`", env, val); }
-            else { println!("`{}` environment variable is not set", env); }
+            else { eprintln!("`{}` environment variable is not set\n- looked in {:?}", env, actual_path); }
         } // -------------------------------------------------------------------
 
         pub fn inspect_lib(&self)
         { // -----------------------------------------------------------------
             let Some(crate_path) = self.resolve_path() else
-            { eprintln!("Could not locate `{}` in Cargo registry.", self.lib); return; };
+            { eprintln!("Could not locate `{}` in Cargo registry.\nLooked in {:?}", self.lib, resolve_path::path_to_registry()); return; };
 
 
             self.map_library(&crate_path); self.dump_api(&crate_path);

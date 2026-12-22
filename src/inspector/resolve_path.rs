@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+static USERNAME: &str = std::env!("USER");
 
 pub fn path_to_registry() -> PathBuf
 { // -------------------------------------------------------------------
@@ -8,14 +9,14 @@ pub fn path_to_registry() -> PathBuf
         .map(PathBuf::from)
         // map the OsString to PathBuf
 
-        .or_else(|| std::env::var_os("HOME")
-        .or_else(|| std::env::var_os("USERPROFILE"))
+        .or_else(|| std::env::var_os("LOCAL_CARGO_REGISTRY")
+        // .or_else(|| std::env::var_os("USERPROFILE"))
         // fallback if that `map()` fails:
 
         .map(|found_registry| PathBuf::from(found_registry)));
         // map whatever home dir gets located to PathBuf
 
-    cargo_home.unwrap_or(PathBuf::from(".cargo"))
+    cargo_home.unwrap_or(PathBuf::from("/womp-womp/".to_string() + USERNAME + "/cargo"))
 } // -------------------------------------------------------------------
 
 pub fn fetch_registry_source(src: &PathBuf, lib: &str) -> Option<PathBuf>
