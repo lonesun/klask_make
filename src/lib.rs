@@ -1,3 +1,8 @@
+/// Setup utilities.
+pub mod setup;
+/// Utilities for inspecting libraries and crates, etc.
+pub mod inspector;
+
 /// Initialize **winit backend** for Linux.
 /// 
 /// Since winit uses old wayland, this forces X11 on Linux. It should be called early,

@@ -3,9 +3,10 @@ use klask::Settings;
 
 use std::path::PathBuf;
 
+use diagnostic_tool::inspector::Inspector;
 // Placeholder app name and description. -------------------------
 static APP_NAME : &str = "Placeholder App Name";
-static APP_ABOUT: &str = "Describe your program's purpose here.";
+static APP_ABOUT: &str = "Inspect local files and code libraries.";
 // ---------------------------------------------------------------
 
 #[derive(Debug, Parser)]
@@ -15,6 +16,7 @@ static APP_ABOUT: &str = "Describe your program's purpose here.";
 { // ----------------------------------------------------------------------------------
     #[clap(short, long, value_hint = ValueHint::FilePath)] file: PathBuf,
     #[clap(short, long, value_hint = ValueHint::DirPath)] directory: Option<PathBuf>,
+    #[clap(short, long, value_hint = ValueHint::Other)] library: String,
     #[clap(short, long, value_enum, default_value_t = Mode::OptionA)] mode: Mode,
     #[clap(short, long, value_hint = ValueHint::Other)] search: String,
 } // ----------------------------------------------------------------------------------
@@ -32,6 +34,7 @@ fn main()
         {
             // main data container (an owned, mutable path (akin to a String))
             let file_path = &args.file; // e.g. /home/user/Documents/testfile.txt
+            let library = &args.library; Inspector::new(library).inspect_lib();
 
             // its sub-parts/-components
             let filename = diagnostic_tool::derive_filename(file_path);
