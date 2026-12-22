@@ -15,8 +15,8 @@ pub struct Inspector { lib: String }
             let Some(crate_path) = self.resolve_path() else
             { eprintln!("Could not locate `{}` in Cargo registry.", self.lib); return; };
 
-            let src_dir = crate_path.join("src");
-            self.map_library(&src_dir); self.dump_api(&src_dir);
+
+            self.map_library(&crate_path); self.dump_api(&crate_path);
         } // -----------------------------------------------------------------
 
         /// Resolve the crate's directory inside the local Cargo registry.
@@ -28,10 +28,10 @@ pub struct Inspector { lib: String }
         } // -----------------------------------------------------------------
 
         /// Map the file layout of the crate (requires `ripgrep`).
-        fn map_library(&self, src_dir: &Path)
-        { Command::new("rg").arg("--files").arg(src_dir).status().unwrap(); }
+        fn map_library(&self, crate_path: &Path)
+        { Command::new("rg").current_dir(crate_path).args(["--files", "src"]).status().unwrap(); }
 
         /// Dump the public API of the crate to `stdout`.
-        fn dump_api(&self, src_dir: &Path)
-        { Command::new("rg").args(["-n", r"^pub (struct|enum|trait|fn|type)\b"]).arg(src_dir).status().unwrap(); }
+        fn dump_api(&self, crate_path: &Path)
+        { Command::new("rg").current_dir(crate_path).args(["-n", r"^pub (struct|enum|trait|fn|type)\b", "src"]).status().unwrap(); }
     } // --------------------------------------------------------------------------------------
