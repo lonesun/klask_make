@@ -1,0 +1,8 @@
+[package]
+name = "diagnostic_tool"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "3.2", features = ["derive"] }
+klask = "1.0.0"

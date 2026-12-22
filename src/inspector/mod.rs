@@ -1,0 +1,37 @@
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+pub mod resolve_path;
+
+pub struct Inspector { lib: String }
+      impl Inspector
+    {   // ---------------------------------------------------------------------
+        pub fn new(lib: &str) -> Self // create a new Inspector (needs library name)
+        { Self { lib: lib.to_string() } }
+        // ---------------------------------------------------------------------
+
+        pub fn inspect_lib(&self)
+        { // -----------------------------------------------------------------
+            let Some(crate_path) = self.resolve_path() else
+            { eprintln!("Could not locate `{}` in Cargo registry.", self.lib); return; };
+
+            let src_dir = crate_path.join("src");
+            self.map_library(&src_dir); self.dump_api(&src_dir);
+        } // -----------------------------------------------------------------
+
+        /// Resolve the crate's directory inside the local Cargo registry.
+        fn resolve_path(&self) -> Option<PathBuf>
+        { // -----------------------------------------------------------------
+            let cargo_home = resolve_path::path_to_registry();
+            let cargo_registry_path = cargo_home.join("registry/src");
+            resolve_path::fetch_registry_source(&cargo_registry_path, &self.lib)
+        } // -----------------------------------------------------------------
+
+        /// Map the file layout of the crate (requires `ripgrep`).
+        fn map_library(&self, src_dir: &Path)
+        { Command::new("rg").arg("--files").arg(src_dir).status().unwrap(); }
+
+        /// Dump the public API of the crate to `stdout`.
+        fn dump_api(&self, src_dir: &Path)
+        { Command::new("rg").args(["-n", r"^pub (struct|enum|trait|fn|type)\b"]).arg(src_dir).status().unwrap(); }
+    } // --------------------------------------------------------------------------------------
