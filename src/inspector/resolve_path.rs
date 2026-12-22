@@ -4,6 +4,12 @@ static USERNAME: &str = std::env!("USER");
 pub fn path_to_registry() -> PathBuf
 { // -------------------------------------------------------------------
     // look in the CARGO_HOME global variable first:
+    // bug/note: fascinatingly, CARGO_HOME is ONLY set in a transitory manner by cargo itself,
+    //           so this variable is not reliable in a production setting. it will ONLY work
+    //           if the program is run via `cargo run`, and will NOT work if the binary is run
+    //           directly. this is a fascinating quirk that thankfully was discovered early,
+    //           and it demonstrates why it is so important to test out a program in a variety
+    //           of environments and contexts, so as to uncover such quirks.
     let cargo_home = std::env::var_os("CARGO_HOME")
 
         .map(PathBuf::from)
