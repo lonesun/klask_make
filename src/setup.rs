@@ -33,6 +33,7 @@ static APP_ABOUT: &str = "Inspect local files and code libraries.";
     // file system args
     #[clap(short, long, value_hint = ValueHint::FilePath)   ] file      : Option<PathBuf>,
     #[clap(short, long, value_hint = ValueHint::DirPath)    ] directory : Option<PathBuf>,
+    #[clap(short, long, value_hint = ValueHint::Other)      ] environment : Option<String>,
 
     // reference and look-up args
     #[clap(short, long, value_hint = ValueHint::Other)      ] library   : Option<String>,
@@ -49,6 +50,8 @@ pub fn app_main() {
         { // ---------------------------------------------------------------------------
             let library = args.library.as_deref();
             if let Some(library) = library { Inspector::new(library).inspect_lib(); }
+
+            if let Some(env) = args.environment.as_deref() { Inspector::check_env(env); }
 
             if let Some(file_path) = &args.file
             { // ---------------------------------------------------------

@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+pub mod environment;
 pub mod resolve_path;
 
 pub struct Inspector { lib: String }
@@ -9,6 +10,13 @@ pub struct Inspector { lib: String }
         pub fn new(lib: &str) -> Self // create a new Inspector (needs library name)
         { Self { lib: lib.to_string() } }
         // ---------------------------------------------------------------------
+
+        pub fn check_env(env: &str)
+        { // -------------------------------------------------------------------
+            if let Some(val) = std::env::var_os(env)
+            { println!("`{}` is set to `{:?}`", env, val); }
+            else { println!("`{}` environment variable is not set", env); }
+        } // -------------------------------------------------------------------
 
         pub fn inspect_lib(&self)
         { // -----------------------------------------------------------------
