@@ -8,9 +8,6 @@ static APP_NAME : &str = "Placeholder App Name";
 static APP_ABOUT: &str = "Describe your program's purpose here.";
 // ---------------------------------------------------------------
 
-// Custom Font
-static FONT: &[u8] = include_bytes!("../maple-mono/desktop/MapleMono[wght].ttf");
-
 #[derive(Debug, Parser)]
 #[clap(name = APP_NAME, about = APP_ABOUT)]
 // ------------------------------------------------------------------------------------
@@ -26,11 +23,11 @@ static FONT: &[u8] = include_bytes!("../maple-mono/desktop/MapleMono[wght].ttf")
 enum Mode { OptionA, OptionB }
 
 fn main()
-{ // ----------------------------
+{   // ---------------------------------------------------------------------------------
     diagnostic_tool::initialize_winit_backend();
     klask::run_derived::<Args, _>
-    (Settings { custom_font: Some(FONT), ..Default::default() },
-    // --------------------------
+    (Settings { custom_font: Some(diagnostic_tool::setup::FONT), ..Default::default() },
+    // ---------------------------------------------------------------------------------
         |args|
         {
             // main data container (an owned, mutable path (akin to a String))
